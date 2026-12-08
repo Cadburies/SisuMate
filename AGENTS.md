@@ -39,6 +39,8 @@ Rules and skills stay model- and harness-agnostic: no slash commands, vendor too
 
 The per-task procedure (pick and claim, plan, implement test-first, review, hand-off) is `skills/sisu-task/SKILL.md`. This section owns the gate facts and the closing rule.
 
+Docs: `README.md` (incl. Testing), `docs/manual/*.md` (user manual), `marketing/README.md`, `.ai_context/store_release.md`, `lib/services/*.md` test runbooks, and the Feature Map (`.ai_context/feature_map/`, published with `scripts/publish_wiki.sh`). A change that makes one wrong updates it in the same commit.
+
 ### Green loop
 
 A coding task is unfinished while `./scripts/run_full_suite.sh` has not exited 0 after the last edit. Do not hand off, commit, push, or end the session while this session's edits under `LOOP_PREFIXES` in `scripts/_factory.py` (`lib/`, `test/`, `integration_test/`, `scripts/`, `tool/`) lack a fresh suite receipt. The test floor only goes up. After three fixes of the same failure with no new evidence (`systematic-debugging`), revert those edits and report the blocker.
